@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101d3a">
+<title>آزمون دین و زندگی یازدهم انسانی</title>
+<style>
+:root{--navy:#101d3a;--navy2:#192b50;--blue:#3478f6;--pale:#edf3ff;--ink:#17233b;--muted:#71809b;--line:#e4eaf3;--green:#168653;--red:#c34452;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fc;color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.9}
+header{background:linear-gradient(135deg,var(--navy),#203e72);color:#fff;padding:28px 18px 34px;border-radius:0 0 28px 28px}
+.wrap{width:min(760px,100% - 28px);margin:auto}.brand{font-size:13px;color:#c7d7f5;letter-spacing:.3px}.hero h1{font-size:clamp(22px,5vw,31px);margin:7px 0}.hero p{margin:0;color:#d4def0;font-size:14px}
+main{margin:20px auto 50px}.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px;margin-bottom:15px;box-shadow:0 8px 26px #152b5010}
+.meta{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0}.meta div{background:#ffffff18;border:1px solid #ffffff24;border-radius:13px;text-align:center;padding:8px}.meta strong{display:block;font-size:18px}.meta span{font-size:11px;color:#d2def2}
+h2{font-size:19px;margin:0 0 10px}.muted{color:var(--muted);font-size:13px}.btn{border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:bold;cursor:pointer;background:var(--blue);color:white}.btn.secondary{background:var(--pale);color:#2458b2}.btn.dark{background:var(--navy2)}.btn:disabled{opacity:.45;cursor:not-allowed}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.notice{background:#fff8e7;border:1px solid #f3dfaa;color:#765a17;border-radius:12px;padding:11px 13px;font-size:12px;margin-top:12px}
+.hidden{display:none!important}.topline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.timer{font-weight:bold;color:#2458b2;background:var(--pale);padding:5px 12px;border-radius:30px;font-variant-numeric:tabular-nums}.progress{height:7px;background:#e9eef7;border-radius:20px;overflow:hidden;margin:12px 0 18px}.progress>i{display:block;height:100%;width:0;background:var(--blue);transition:width .2s}
+.qnum{font-size:12px;color:var(--muted)}.question{font-size:18px;font-weight:bold;margin:8px 0 16px}.options{display:grid;gap:10px}.option{display:flex;align-items:flex-start;gap:10px;text-align:right;width:100%;padding:12px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}.option .letter{flex:0 0 27px;height:27px;border-radius:9px;background:#f0f4fb;color:#45618e;text-align:center;font-weight:bold}.option.selected{border-color:var(--blue);background:#f1f6ff}.option.correct{border-color:#77c49e;background:#effaf4}.option.wrong{border-color:#e4a0a7;background:#fff3f4}
+.feedback{margin-top:14px;padding:12px;border-radius:12px;font-size:13px}.feedback.good{background:#effaf4;color:#176b43}.feedback.bad{background:#fff3f4;color:#a52e3b}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:18px}.actions button{flex:1}
+.result-score{font-size:42px;font-weight:bold;color:#2458b2;text-align:center;margin:5px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stats div{background:#f5f8fd;padding:12px;border-radius:12px;text-align:center}.stats b{display:block;font-size:20px}.stats span{font-size:11px;color:var(--muted)}
+.review{border-top:1px solid var(--line);padding:12px 0}.review:last-child{border:0}.review strong{font-size:14px}.review p{font-size:13px;margin:4px 0;color:var(--muted)}
+footer{text-align:center;color:#8a96aa;font-size:11px;padding:0 15px 25px}
+@media(max-width:480px){.panel{padding:16px}.meta{gap:6px}.meta strong{font-size:16px}.question{font-size:16px}.actions{position:sticky;bottom:8px;background:#ffffffeb;padding:8px;border-radius:14px;backdrop-filter:blur(8px)}}
+</style>
+</head>
+<body>
+<header><div class="wrap hero">
+<div class="brand">سامانه آزمون آنلاین</div>
+<h1>دین و زندگی ۲</h1>
+<p>پایه یازدهم · رشته علوم انسانی · آزمون نوبت اول</p>
+<div class="meta"><div><strong>۲۰</strong><span>سؤال در هر آزمون</span></div><div><strong>۳۰ دقیقه</strong><span>زمان آزمون</span></div><div><strong>۲۰</strong><span>نمره کل</span></div></div>
+</div></header>
+<main class="wrap">
+<section id="home" class="panel">
+<h2>آماده‌ای شروع کنیم؟</h2>
+<p class="muted">سؤال‌ها از درس‌های ۱ تا ۹ انتخاب می‌شوند. هر سؤال را پاسخ بده و در پایان نتیجه و توضیح پاسخ‌ها را ببین.</p>
+<div class="row"><button class="btn" id="startBtn">شروع آزمون</button><button class="btn secondary" id="progressBtn">مشاهده پیشرفت</button></div>
+<div class="notice">قانون عدم تکرار: فقط سؤال‌هایی که درست پاسخ بدهی برای همین مرورگر ذخیره می‌شوند و در آزمون‌های بعدی نمایش داده نمی‌شوند. سؤال‌های غلط دوباره قابل انتخاب‌اند. اطلاعات بین دستگاه‌های مختلف همگام نمی‌شود.</div>
+<p class="muted" id="bankInfo"></p>
+</section>
+<section id="exam" class="panel hidden">
+<div class="topline"><span class="qnum" id="counter"></span><span class="timer" id="timer">۳۰:۰۰</span></div>
+<div class="progress"><i id="bar"></i></div>
+<div class="qnum" id="lesson"></div><div class="question" id="question"></div>
+<div class="options" id="options"></div>
+<div id="feedback" class="feedback hidden"></div>
+<div class="actions"><button class="btn secondary" id="quitBtn">پایان آزمون</button><button class="btn" id="nextBtn" disabled>سؤال بعدی</button></div>
+</section>
+<section id="result" class="panel hidden">
+<h2 style="text-align:center">نتیجه آزمون</h2><div class="result-score" id="score">۰ از ۲۰</div>
+<div class="stats"><div><b id="correctCount">۰</b><span>پاسخ درست</span></div><div><b id="wrongCount">۰</b><span>پاسخ نادرست</span></div><div><b id="unansweredCount">۰</b><span>بی‌پاسخ</span></div></div>
+<p class="muted" id="resultText" style="text-align:center"></p>
+<div class="row" style="margin-top:15px"><button class="btn" id="againBtn">آزمون دوباره</button><button class="btn secondary" id="homeBtn">بازگشت خانه</button></div>
+<h2 style="margin-top:22px">مرور پاسخ‌ها</h2><div id="review"></div>
+</section>
+<section id="progress" class="panel hidden">
+<h2>پیشرفت شما</h2><div class="stats"><div><b id="learned">۰</b><span>سؤال یادگرفته‌شده</span></div><div><b id="remaining">۰</b><span>سؤال باقی‌مانده</span></div><div><b id="attempts">۰</b><span>تعداد آزمون‌ها</span></div></div>
+<p class="muted">سؤال‌های یادگرفته‌شده همان‌هایی هستند که حداقل یک‌بار درست پاسخ داده‌ای.</p>
+<div class="row"><button class="btn secondary" id="backBtn">بازگشت</button><button class="btn secondary" id="resetBtn">پاک‌کردن پیشرفت این دستگاه</button></div>
+</section>
+</main><footer>نسخه آزمایشی آفلاین · ذخیره پیشرفت روی همین دستگاه</footer>
+<script>
+const BANK = [
+{ id:64,l:1,q:"کدام گزینه از نیازهای برتر انسان است؟",o:["نیاز به آب و غذا","شناخت هدف زندگی","نیاز به مسکن","نیاز به پوشاک"],a:1,e:"شناخت هدف زندگی از نیازهای اساسی و برتر انسان است."},
+{ id:65,l:1,q:"پاسخ به سؤال‌های اساسی انسان باید چه ویژگی‌هایی داشته باشد؟",o:["ساده و کوتاه باشد","فقط نیازهای مادی را پاسخ دهد","درست، قابل اعتماد و همه‌جانبه باشد","بر اساس تجربه دیگران باشد"],a:2,e:"پاسخ صحیح باید قابل اعتماد باشد و ابعاد مختلف زندگی انسان را دربرگیرد."},
+{ id:66,l:1,q:"چرا انسان به تنهایی نمی‌تواند برنامه‌ای کامل برای سعادت خود طراحی کند؟",o:["چون قدرت تفکر ندارد","چون از تمام ابعاد وجودی و آینده خود آگاهی کامل ندارد","چون نمی‌تواند انتخاب کند","چون نیازهای طبیعی ندارد"],a:1,e:"انسان شناخت کاملی از خلقت، ابعاد وجودی و سرنوشت پس از مرگ ندارد."},
+{ id:67,l:2,q:"فطرت به چه معناست؟",o:["عادت‌های اجتماعی انسان","نوع خاص آفرینش و ویژگی‌های قرارگرفته در وجود انسان","آموخته‌های دوران کودکی","قوانین اجتماعی هر جامعه"],a:1,e:"فطرت به نوع خاص آفرینش انسان و ویژگی‌های مشترک او اشاره دارد."},
+{ id:68,l:2,q:"کدام مورد از ویژگی‌های فطری مشترک انسان‌هاست؟",o:["تفاوت در زبان","تفاوت در نژاد","دوست داشتن عدالت و بیزاری از ظلم","تفاوت در آداب و رسوم"],a:2,e:"انسان‌ها با وجود تفاوت‌های ظاهری، در گرایش به فضیلت‌های اخلاقی مشترک‌اند."},
+{ id:69,l:2,q:"چرا خداوند پیامبران متعددی فرستاد؟",o:["چون هر پیامبر دین جداگانه‌ای داشت","برای استمرار دعوت الهی و متناسب شدن آموزش با سطح فهم مردم","چون پیامبران قبلی اشتباه می‌کردند","برای تغییر اصول دین در هر دوره"],a:1,e:"استمرار دعوت، رشد تدریجی سطح فکر مردم و تحریف تعلیمات پیامبران پیشین از علت‌های بعثت پیامبران متعدد بود."},
+{ id:70,l:2,q:"تفاوت تعالیم پیامبران در چه زمینه‌ای بوده است؟",o:["اصول اعتقادی","اصل توحید","احکام فرعی متناسب با زمان و نیاز مردم","اصل دعوت به خداپرستی"],a:2,e:"محتوای اصلی دعوت پیامبران یکسان بوده، اما برخی احکام فرعی تفاوت داشته‌اند."},
+{ id:71,l:3,q:"منظور از خاتم‌النبیین چیست؟",o:["نخستین پیامبر","برترین پادشاه","پایان‌بخش سلسله پیامبران","پیامبر مخصوص یک قوم"],a:2,e:"خاتم‌النبیین یعنی پیامبر اکرم پایان‌بخش سلسله پیامبران الهی است."},
+{ id:72,l:3,q:"کدام عامل از عوامل بی‌نیازی از پیامبر جدید است؟",o:["از بین رفتن تعالیم دینی","حفظ قرآن کریم از تحریف","توقف رشد فکری انسان‌ها","تغییر کامل نیازهای انسان"],a:1,e:"حفظ قرآن از تحریف یکی از عوامل مهم ختم نبوت است."},
+{ id:73,l:3,q:"وجود امام معصوم پس از پیامبر چه ضرورتی را برطرف می‌کند؟",o:["نیاز به نزول قرآن جدید","نیاز به پیامبر جدید","کمبود رهبری و هدایت جامعه","نیاز به تغییر اصول دین"],a:2,e:"امام معصوم مسئولیت‌های پیامبر به‌جز دریافت وحی را ادامه می‌دهد."},
+{ id:74,l:3,q:"منظور از توجه اسلام به نیازهای ثابت و متغیر چیست؟",o:["تمام قوانین در هر دوره تغییر می‌کنند","نیازهای ثابت کنار گذاشته می‌شوند","اصول و قوانین ثابت‌اند، اما روش پاسخ‌گویی به برخی نیازها تغییر می‌کند","دین فقط به نیازهای گذشته توجه دارد"],a:2,e:"نیازهایی مانند امنیت و عدالت ثابت‌اند، اما شیوه تأمین آن‌ها ممکن است تغییر کند."},
+{ id:75,l:4,q:"معجزه از چه جهت نشانه پیامبری است؟",o:["هر انسانی با تمرین می‌تواند آن را انجام دهد","کاری خارق‌العاده است که دیگران از انجام آن ناتوان‌اند و با اذن خدا انجام می‌شود","فقط برای سرگرمی مردم انجام می‌شود","نتیجه آموزش‌های معمولی است"],a:1,e:"معجزه نشانه ارتباط پیامبر با خداوند و صدق ادعای نبوت اوست."},
+{ id:76,l:4,q:"چرا معجزه پیامبران با شرایط زمان خود تناسب داشت؟",o:["برای جلب توجه پادشاهان","برای اثبات برتری علمی مردم","برای اینکه در برابر توانایی‌های برجسته و رایج آن زمان، نشانه‌ای روشن باشد","برای آموزش فنون جدید"],a:2,e:"معجزه حضرت موسی با رواج سحر و معجزه حضرت عیسی با جایگاه پزشکی در زمان خود تناسب داشت."},
+{ id:77,l:4,q:"چرا قرآن کریم معجزه‌ای جاویدان به شمار می‌آید؟",o:["فقط در زمان پیامبر کاربرد داشت","مخصوص مردم یک منطقه بود","کتابی الهی و ماندگار است که برای هدایت انسان‌ها باقی مانده است","فقط شامل داستان‌های تاریخی است"],a:2,e:"قرآن آخرین کتاب الهی است و معجزه پیامبر خاتم به شمار می‌آید."},
+{ id:78,l:4,q:"تفاوت معجزه با کارهای خارق‌العاده مرتاضان و ساحران چیست؟",o:["معجزه با آموزش و تمرین معمولی به دست می‌آید","معجزه نیازمند تأیید و اذن خداوند است و دیگران نمی‌توانند مانند آن را ارائه کنند","کار ساحران همیشه از معجزه قوی‌تر است","هیچ تفاوتی ندارند"],a:1,e:"کارهای پیامبران با آموزش و تمرین معمولی قابل دستیابی نیست."},
+{ id:79,l:5,q:"یکی از اهداف مهم تشکیل حکومت توسط پیامبر چه بود؟",o:["افزایش ثروت شخصی","اجرای قوانین الهی و برقراری عدالت","گسترش اختلاف میان قبایل","محدود کردن آموزش دینی"],a:1,e:"اجرای احکام اجتماعی و برقراری عدالت از اهداف حکومت اسلامی است."},
+{ id:80,l:5,q:"چرا جامعه اسلامی به حکومت نیاز دارد؟",o:["برای حذف مسئولیت فردی","برای اجرای احکام اجتماعی اسلام","برای جلوگیری از فعالیت اقتصادی","برای تغییر اصول اعتقادی"],a:1,e:"اسلام دینی اجتماعی است و اجرای احکام اجتماعی به حکومت نیاز دارد."},
+{ id:81,l:5,q:"کدام مورد از مسئولیت‌های پیامبر در جامعه اسلامی است؟",o:["رهبری و اداره جامعه","کنار گذاشتن احکام اجتماعی","واگذاری کامل هدایت به مردم","محدود کردن عدالت به گروهی خاص"],a:0,e:"رهبری و اداره جامعه از مسئولیت‌های پیامبر است."},
+{ id:82,l:5,q:"چرا تعلیم و تبیین دین از مسئولیت‌های مهم پیامبر است؟",o:["چون مردم به فهم و شناخت درست آموزه‌های دینی نیاز دارند","چون اصول دین باید در هر زمان عوض شوند","چون هدایت فقط به امور اقتصادی مربوط است","چون قرآن برای مردم قابل فهم نیست"],a:0,e:"مردم برای شناخت و اجرای درست آموزه‌های دینی به تعلیم و تبیین نیاز دارند."},
+{ id:83,l:6,q:"پیامبر پس از هجرت به مدینه چه اقدامی انجام داد؟",o:["از هدایت مردم کناره گرفت","حکومت اسلامی را بنا نهاد","مسئولیت رهبری را کنار گذاشت","ارتباط خود را با مسلمانان قطع کرد"],a:1,e:"پیامبر پس از هجرت به مدینه به فرمان خدا حکومت اسلامی را بنا نهاد."},
+{ id:84,l:6,q:"یکی از نمونه‌های عدالت پیامبر در اداره جامعه چه بود؟",o:["تفاوت گذاشتن میان عرب و غیرعرب","تقسیم درآمد بیت‌المال میان مسلمانان به‌صورت برابر","بخشیدن مجرمان قدرتمند","ترجیح افراد صاحب‌نفوذ"],a:1,e:"پیامبر در تقسیم درآمد بیت‌المال میان عرب و غیرعرب تفاوتی نمی‌گذاشت."},
+{ id:85,l:6,q:"پیامبر در برخورد با اطرافیان چه رفتاری داشت؟",o:["عیب‌جویی از افراد را تشویق می‌کرد","فقط با افراد ثروتمند معاشرت می‌کرد","با محبت و احترام با مردم رفتار می‌کرد","از گفت‌وگو با مردم دوری می‌کرد"],a:2,e:"رفتار پیامبر با مردم محبت‌آمیز و همراه با احترام بود."},
+{ id:86,l:6,q:"پیامبر در برابر کسانی که به هدایت نیاز داشتند چه رویکردی داشت؟",o:["از هدایت آنان ناامید می‌شد","با دلسوزی و تلاش به هدایت آنان ادامه می‌داد","فقط به مسلمانان اولیه توجه می‌کرد","از گفت‌وگو با مخالفان خودداری می‌کرد"],a:1,e:"پیامبر با وجود دشواری‌ها برای هدایت مردم تلاش می‌کرد."},
+{ id:87,l:7,q:"چرا پس از پیامبر، جامعه همچنان به امام نیاز دارد؟",o:["برای دریافت قرآن جدید","برای ادامه تعلیم و تبیین دین و اداره جامعه","برای پایان یافتن احکام اسلامی","برای جایگزینی اصول اعتقادی"],a:1,e:"اداره جامعه و تعلیم و تبیین دین پس از پیامبر نیز ادامه دارد."},
+{ id:88,l:7,q:"چه کسی شایستگی معرفی امام را دارد؟",o:["مردم بر اساس محبوبیت","ثروتمندان جامعه","خداوند؛ زیرا عصمت را فقط او به‌طور کامل می‌شناسد","حاکمان وقت"],a:2,e:"تشخیص عصمت برای انسان‌ها ممکن نیست؛ بنابراین معرفی امام از سوی خداوند است."},
+{ id:89,l:7,q:"در ماجرای دعوت خویشاوندان نزدیک پیامبر، چه کسی نخستین‌بار آمادگی خود را برای یاری پیامبر اعلام کرد؟",o:["ابوبکر","عمر","علی بن ابی‌طالب","عثمان"],a:2,e:"در آن ماجرا علی بن ابی‌طالب آمادگی خود را برای یاری پیامبر اعلام کرد."},
+{ id:90,l:7,q:"پیامبر در ماجرای دعوت خویشاوندان نزدیک، علی بن ابی‌طالب را چگونه معرفی کرد؟",o:["فرمانده سپاه روم","برادر، وصی و جانشین خود","کاتب وحی به‌تنهایی","نماینده قبایل مدینه"],a:1,e:"پیامبر او را برادر، وصی و جانشین خود معرفی کرد."},
+{ id:91,l:7,q:"چرا تشخیص عصمت امام برای انسان‌ها ممکن نیست؟",o:["چون عصمت هیچ ارتباطی با رفتار انسان ندارد","چون انسان‌ها به علم کامل نسبت به باطن و همه اعمال فرد دسترسی ندارند","چون امام نیازی به هدایت ندارد","چون عصمت فقط یک ویژگی اجتماعی است"],a:1,e:"انسان‌ها علم کامل برای تشخیص عصمت افراد ندارند."},
+{ id:92,l:8,q:"امام علی در کجا متولد شد؟",o:["مسجدالنبی","خانه کعبه","مدینه","بیت‌المقدس"],a:1,e:"در متن درس، ولادت امام علی در خانه کعبه بیان شده است."},
+{ id:93,l:8,q:"امام علی از چه سنی در خانه پیامبر پرورش یافت؟",o:["حدود سه یا چهار سالگی","پانزده سالگی","بیست سالگی","پس از هجرت"],a:0,e:"امام علی از حدود سه یا چهار سالگی در خانه پیامبر زندگی کرد."},
+{ id:94,l:8,q:"امام علی در شب هجرت پیامبر چه فداکاری مهمی انجام داد؟",o:["فرماندهی سپاه را بر عهده گرفت","در جای پیامبر خوابید تا جان ایشان حفظ شود","به حبشه هجرت کرد","از مکه خارج نشد"],a:1,e:"امام علی برای حفظ جان پیامبر در بستر ایشان خوابید."},
+{ id:95,l:8,q:"کدام مورد نمونه‌ای از فداکاری امام علی در راه اسلام است؟",o:["کناره‌گیری از جنگ‌ها","نبرد با عمرو بن عبدود در جنگ خندق","ترک همراهی با پیامبر","مخالفت با گسترش اسلام"],a:1,e:"نبرد با عمرو بن عبدود در جنگ خندق از نمونه‌های فداکاری امام علی است."},
+{ id:96,l:8,q:"پیامبر درباره رابطه خود با امام علی چه جایگاهی را بیان کرده بود؟",o:["علی فقط یکی از افراد عادی جامعه است","علی برادر و یار وفادار اوست","علی هیچ مسئولیتی در جامعه ندارد","علی فقط مسئول امور اقتصادی است"],a:1,e:"پیامبر بارها از جایگاه برادری و وفاداری امام علی سخن گفته است."},
+{ id:97,l:9,q:"یکی از پیامدهای مهم رحلت پیامبر برای جامعه اسلامی چه بود؟",o:["پایان یافتن نیاز به رهبری","ایجاد مسئله جانشینی و اداره جامعه","از بین رفتن تمام اختلاف‌ها","پایان یافتن نیاز به تعلیم دین"],a:1,e:"پس از رحلت پیامبر، مسئله جانشینی و اداره جامعه اهمیت پیدا کرد."},
+{ id:98,l:9,q:"چرا پس از رحلت پیامبر، جامعه اسلامی همچنان به رهبری آگاه نیاز داشت؟",o:["چون احکام اسلامی دیگر اعتبار نداشتند","چون اداره جامعه و تبیین دین اموری پایان‌پذیر نیستند","چون مردم دیگر به دین علاقه نداشتند","چون قرآن نیازمند پیامبر جدید بود"],a:1,e:"اداره جامعه و تعلیم و تبیین دین اموری مستمر هستند."},
+{ id:99,l:9,q:"کدام گزینه از موضوعات اساسی مربوط به وضعیت جامعه اسلامی پس از رحلت پیامبر است؟",o:["چگونگی جانشینی و رهبری جامعه","تغییر زبان قرآن","حذف عبادات","پایان یافتن مسئولیت‌های اجتماعی مسلمانان"],a:0,e:"مسئله جانشینی و رهبری از موضوعات اصلی پس از رحلت پیامبر است."},
+{ id:100,l:9,q:"مهم‌ترین نتیجه‌ای که از بررسی مسئله جانشینی پیامبر می‌توان گرفت چیست؟",o:["جامعه پس از پیامبر نیازی به هدایت ندارد","ادامه هدایت و رهبری جامعه اسلامی ضروری است","همه مسئولیت‌های پیامبر با رحلت ایشان پایان می‌یابد","هر فردی بدون معیار مشخص می‌تواند امام شود"],a:1,e:"پس از پیامبر نیز جامعه به هدایت و رهبری نیاز دارد."}
+];
+const $=id=>document.getElementById(id);
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+let learned=read("din11_learned",[]), attempts=read("din11_attempts",0), quiz=[], index=0, answers={}, seconds=1800, tick=null, locked=false;
+const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[+d]);
+function show(id){["home","exam","result","progress"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function updateHome(){const available=BANK.filter(q=>!learned.includes(q.id)).length;$("bankInfo").textContent=`بانک فعلی: ${fa(BANK.length)} سؤال · یادگرفته‌شده: ${fa(learned.length)} · قابل انتخاب: ${fa(available)}`;}
+function start(){let available=shuffle(BANK.filter(q=>!learned.includes(q.id)));if(!available.length){alert("همه سؤال‌های این بانک را درست پاسخ داده‌ای! برای شروع دوباره، پیشرفت را پاک کن.");return}quiz=available.slice(0,20);index=0;answers={};seconds=1800;locked=false;show("exam");render();clearInterval(tick);tick=setInterval(()=>{seconds--;let m=Math.floor(seconds/60),s=seconds%60;$("timer").textContent=fa(String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"));if(seconds<=0)finish()},1000)}
+function render(){const q=quiz[index];$("counter").textContent=`سؤال ${fa(index+1)} از ${fa(quiz.length)}`;$("bar").style.width=(index/quiz.length*100)+"%";$("lesson").textContent=`درس ${fa(q.l)}`;$("question").textContent=q.q;$("options").innerHTML="";$("feedback").className="feedback hidden";$("feedback").textContent="";locked=false;$("nextBtn").disabled=true;$("nextBtn").textContent=index===quiz.length-1?"ثبت و مشاهده نتیجه":"سؤال بعدی";q.o.forEach((v,i)=>{let b=document.createElement("button");b.className="option";b.innerHTML=`<span class="letter">${"الفبج"[i]}</span><span>${v}</span>`;b.onclick=()=>choose(i,b);$("options").appendChild(b)});if(answers[q.id]!==undefined)choose(answers[q.id],$("options").children[answers[q.id]])}
+function choose(i,el){if(locked)return;const q=quiz[index];answers[q.id]=i;[...$("options").children].forEach(b=>b.classList.remove("selected"));el.classList.add("selected");locked=true;const good=i===q.a;if(good){learned=[...new Set([...learned,q.id])];localStorage.setItem("din11_learned",JSON.stringify(learned))}$("feedback").className="feedback "+(good?"good":"bad");$("feedback").textContent=(good?"آفرین! پاسخ درست است. ":"پاسخ درست نیست. ")+q.e;$("nextBtn").disabled=false}
+function finish(){clearInterval(tick);let correct=quiz.filter(q=>answers[q.id]===q.a).length,wrong=quiz.filter(q=>answers[q.id]!==undefined&&answers[q.id]!==q.a).length,un=quiz.length-correct-wrong;attempts++;localStorage.setItem("din11_attempts",attempts);$("score").textContent=`${fa(correct)} از ${fa(quiz.length)}`;$("correctCount").textContent=fa(correct);$("wrongCount").textContent=fa(wrong);$("unansweredCount").textContent=fa(un);$("resultText").textContent=`نمره شما: ${fa(correct)} از ${fa(quiz.length)} · سؤال‌های درست برای آزمون‌های بعدی ذخیره شدند.`;$("review").innerHTML="";quiz.forEach((q,i)=>{let div=document.createElement("div");div.className="review";let chosen=answers[q.id];div.innerHTML=`<strong>${fa(i+1)}. ${q.q}</strong><p>پاسخ شما: ${chosen===undefined?"بدون پاسخ":q.o[chosen]}</p><p>پاسخ صحیح: ${q.o[q.a]}</p><p>${q.e}</p>`;$("review").appendChild(div)});show("result")}
+function progress(){let n=learned.filter(id=>BANK.some(q=>q.id===id)).length;$("learned").textContent=fa(n);$("remaining").textContent=fa(BANK.length-n);$("attempts").textContent=fa(attempts);show("progress")}
+$("startBtn").onclick=start;$("againBtn").onclick=start;$("nextBtn").onclick=()=>{if(index<quiz.length-1){index++;render()}else finish()};$("quitBtn").onclick=()=>{if(confirm("آزمون را همین حالا پایان می‌دهی؟"))finish()};$("progressBtn").onclick=progress;$("backBtn").onclick=()=>{updateHome();show("home")};$("homeBtn").onclick=()=>{updateHome();show("home")};$("resetBtn").onclick=()=>{if(confirm("تمام پیشرفت ذخیره‌شده روی این دستگاه پاک شود؟")){learned=[];attempts=0;localStorage.removeItem("din11_learned");localStorage.removeItem("din11_attempts");progress();updateHome()}};updateHome();
+</script>
+</body></html>
